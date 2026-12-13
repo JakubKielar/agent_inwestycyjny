@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.tmp
+reports/
+data/
+# Twoje dane – zostają tylko na Twoim komputerze
+portfolio.json
+*.xlsx

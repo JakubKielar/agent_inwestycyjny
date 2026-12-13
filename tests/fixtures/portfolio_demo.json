@@ -1,0 +1,40 @@
+{
+  "_info": "Fikcyjny portfel testowy (dane demonstracyjne).",
+  "updated": "2026-12-08",
+  "cash_pln": 420.0,
+  "positions": {
+    "EUNL.DE": {
+      "units": 13.2305,
+      "last_price_eur": 127.64
+    },
+    "SXRV.DE": {
+      "units": 0.5592,
+      "last_price_eur": 1406.9
+    },
+    "ZPRV.DE": {
+      "units": 1.1357,
+      "last_price_eur": 83.64
+    },
+    "IS3N.DE": {
+      "units": 2.1068,
+      "last_price_eur": 43.84
+    },
+    "ZPRX.DE": {
+      "units": 0.6847,
+      "last_price_eur": 70.89
+    },
+    "SXR8.DE": {
+      "units": 0.2676,
+      "last_price_eur": 718.3
+    }
+  },
+  "last_eurpln_mid": 4.471,
+  "deposits": [
+    {
+      "date": "2026-12-01",
+      "amount_pln": 13000.0,
+      "note": "Suma wpłat w 2026 (dane demonstracyjne)"
+    }
+  ],
+  "executed_orders": []
+}

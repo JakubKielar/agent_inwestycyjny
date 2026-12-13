@@ -1,0 +1,32 @@
+{
+  "_info": "Portfel demonstracyjny (fikcyjne dane). Przy pierwszym uruchomieniu agent kopiuje go do portfolio.json – tam wpisz własny stan.",
+  "updated": "2026-12-01",
+  "cash_pln": 850.0,
+  "positions": {
+    "EUNL.DE": {"units": 42.1500, "last_price_eur": 127.64},
+    "SXRV.DE": {"units": 1.3200,  "last_price_eur": 1406.90},
+    "ZPRV.DE": {"units": 3.9000,  "last_price_eur": 83.64},
+    "IS3N.DE": {"units": 8.7500,  "last_price_eur": 43.84},
+    "ZPRX.DE": {"units": 2.1000,  "last_price_eur": 70.89},
+    "SXR8.DE": {"units": 0.5000,  "last_price_eur": 718.30}
+  },
+  "stocks": {},
+  "last_eurpln_mid": 4.25,
+  "deposits": [
+    {"date": "2025-03-10", "amount_pln": 5000.0, "note": "demo"},
+    {"date": "2025-09-15", "amount_pln": 7000.0, "note": "demo"},
+    {"date": "2026-02-10", "amount_pln": 6000.0, "note": "demo"},
+    {"date": "2026-08-05", "amount_pln": 5000.0, "note": "demo"}
+  ],
+  "executed_orders": [],
+  "confirmed_plans": [],
+  "crypto": {"manual": {"BTC": 0.015, "ETH": 0.4}, "invested_pln": 6000.0},
+  "lego": {
+    "sets": [
+      {"set": "75372", "name": "Clone Trooper & Battle Droid Battle Pack", "qty": 6, "cost_pln": 390.0,
+       "retail_pln": 124.99, "expected_pln": 95.0, "bought": "2025-11-20", "eol": "", "note": "demo"},
+      {"set": "75405", "name": "Home One Starcruiser", "qty": 1, "cost_pln": 185.0,
+       "retail_pln": 299.99, "expected_pln": null, "bought": "2026-02-14", "eol": "", "note": "demo"}
+    ]
+  }
+}

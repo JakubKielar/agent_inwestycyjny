@@ -1,0 +1,128 @@
+{
+  "_info": "Ustawienia agenta. Stan portfela (jednostki, gotówka, wpłaty) trzymany jest osobno w portfolio.json.",
+
+  "api_keys": {
+    "_info": "Klucze można wpisać tutaj albo (bezpieczniej) w pliku .env. Wartość z .env ma pierwszeństwo. Wszystkie są opcjonalne.",
+    "anthropic": "",
+    "finnhub": "",
+    "fred": "",
+    "gemini": ""
+  },
+
+  "llm": {
+    "enabled": true,
+    "provider": "auto",
+    "_provider_info": "auto = Claude, jeśli jest ANTHROPIC_API_KEY, w przeciwnym razie Gemini (darmowy klucz GEMINI_API_KEY). Bez kluczy: nagłówki bez oceny.",
+    "model": "claude-haiku-5-5",
+    "gemini_model": "gemini-flash-latest",
+    "gemini_fallback_models": ["gemini-flash-lite-latest", "gemini-2.5-flash"],
+    "max_headlines_per_group": 12,
+    "_info": "LLM tylko streszcza i ocenia newsy. NIE wpływa na kwoty zakupów – te liczy deterministyczny silnik."
+  },
+
+  "currency": {
+    "fx_margin": 0.005,
+    "_info": "Marża XTB na przewalutowaniu PLN->EUR (0.5%)."
+  },
+
+  "etfs": [
+    {"ticker": "EUNL.DE", "name": "iShares Core MSCI World",            "xtb_name": "Core MSCI World",        "target": 0.60, "group": "global"},
+    {"ticker": "SXRV.DE", "name": "iShares NASDAQ 100",                 "xtb_name": "NASDAQ 100",             "target": 0.15, "group": "us_tech"},
+    {"ticker": "ZPRV.DE", "name": "SPDR MSCI USA Small Cap Value Wtd",  "xtb_name": "MSCI USA Small Cap V-W", "target": 0.10, "group": "us_small_value"},
+    {"ticker": "IS3N.DE", "name": "iShares Core MSCI EM IMI",           "xtb_name": "Core MSCI EM IMI",       "target": 0.10, "group": "emerging"},
+    {"ticker": "ZPRX.DE", "name": "SPDR MSCI Europe Small Cap Value Wtd","xtb_name": "MSCI EU Small Cap V-W", "target": 0.05, "group": "eu_small_value"},
+    {"ticker": "SXR8.DE", "name": "iShares Core S&P 500",               "xtb_name": "Core S&P 500",           "target": 0.00, "group": "us_large", "hold_only": true}
+  ],
+
+  "rebalance": {
+    "mode": "proportional",
+    "_mode_info": "proportional = wpłata dzielona proporcjonalnie do braków (jak dotąd). equalize = najpierw domyka największe braki (szybszy powrót do wag).",
+    "tolerance_pp": 1.0,
+    "priority_underweight_pp": 5.0,
+    "priority_underweight_rel": 0.25,
+    "priority_drawdown_pct": 15.0,
+    "overbought_rsi": 75,
+    "sell_overweight_pp": 7.0,
+    "sell_overweight_rel": 0.60,
+    "sell_only_if_months_to_fix_gt": 12,
+    "expected_monthly_deposit_pln": 2000,
+    "min_order_pln": 25,
+    "round_step_pln": 5,
+    "keep_cash_pln": 2,
+    "dip_tilt_strength": 0.15,
+    "_dip_info": "0 = czysty rebalans. 0.15 = fundusz z większą przeceną od szczytu (lub niskim RSI) dostaje do ok. 15% więcej z puli, ale nigdy ponad swój brak."
+  },
+
+  "ike": {
+    "yearly_limits_pln": {"2026": 28260, "2027": 30099},
+    "min_cash_reserve_note": "Poduszka finansowa trzymana POZA IKE – agent przypomina, ale jej nie liczy."
+  },
+
+  "screener": {
+    "enabled": true,
+    "watchlist": ["MSFT", "ASML.AS", "NVO", "CDR.WA", "PKO.WA"],
+    "_watchlist_info": "PRZYKŁADY, nie rekomendacje. Wpisz własne tickery w formacie Yahoo Finance i sprawdź, czy dany instrument jest dostępny w IKE w XTB.",
+    "max_position_pct": 0.02,
+    "max_total_stocks_pct": 0.05,
+    "risk_per_position_pct": 0.005,
+    "atr_stop_multiple": 3.0,
+    "min_score_opportunity": 70,
+    "min_score_watch": 50
+  },
+
+  "opportunities": {
+    "_info": "Ranking okazji. ETF-y z planu są dodawane automatycznie. Poniższe to PRZYKŁADOWE ETF-y UCITS z Xetra – przed zakupem sprawdź, czy są dostępne w IKE w XTB. kind: broad / region / factor / sector / defensive.",
+    "etf_universe": [
+      {"ticker": "SXR4.DE",      "name": "iShares MSCI USA",                 "kind": "region"},
+      {"ticker": "EXSA.DE",      "name": "iShares STOXX Europe 600",         "kind": "region"},
+      {"ticker": "SXRT.DE",      "name": "iShares Core EURO STOXX 50",       "kind": "region"},
+      {"ticker": "DBXJ.DE",      "name": "Xtrackers MSCI Japan",             "kind": "region"},
+      {"ticker": "QDV5.DE",      "name": "iShares MSCI India",               "kind": "region"},
+      {"ticker": "ETFBW20TR.WA", "name": "Beta ETF WIG20TR",                 "kind": "region"},
+      {"ticker": "IUSN.DE",      "name": "iShares MSCI World Small Cap",     "kind": "factor"},
+      {"ticker": "IS3Q.DE",      "name": "iShares MSCI World Quality",       "kind": "factor"},
+      {"ticker": "IS3S.DE",      "name": "iShares MSCI World Value",         "kind": "factor"},
+      {"ticker": "XDEM.DE",      "name": "Xtrackers MSCI World Momentum",    "kind": "factor"},
+      {"ticker": "XDWH.DE",      "name": "Xtrackers MSCI World Health Care", "kind": "sector"},
+      {"ticker": "XDWT.DE",      "name": "Xtrackers MSCI World IT",          "kind": "sector"},
+      {"ticker": "XDWF.DE",      "name": "Xtrackers MSCI World Financials",  "kind": "sector"},
+      {"ticker": "4GLD.DE",      "name": "Xetra-Gold (złoto)",               "kind": "defensive"},
+      {"ticker": "IBCI.DE",      "name": "iShares € Inflation Linked Govt Bond", "kind": "defensive"}
+    ],
+    "crypto_universe": ["BTC", "ETH", "SOL"]
+  },
+
+  "news": {
+    "_info": "Makro: wyłącznie oficjalne komunikaty Fed i EBC (decyzje i protokoły; wywiady i przemówienia są odfiltrowane). Grupy ETF: Google News, tylko jako lista nagłówków.",
+    "rss_feeds": {
+      "macro": [
+        "https://www.federalreserve.gov/feeds/press_monetary.xml",
+        "https://www.ecb.europa.eu/rss/press.html"
+      ],
+      "global":         ["https://news.google.com/rss/search?q=global+stock+market+MSCI+World&hl=en-US&gl=US&ceid=US:en"],
+      "us_tech":        ["https://news.google.com/rss/search?q=Nasdaq+100+tech+stocks&hl=en-US&gl=US&ceid=US:en"],
+      "us_small_value": ["https://news.google.com/rss/search?q=Russell+2000+small+cap+value&hl=en-US&gl=US&ceid=US:en"],
+      "emerging":       ["https://news.google.com/rss/search?q=emerging+markets+stocks&hl=en-US&gl=US&ceid=US:en"],
+      "eu_small_value": ["https://news.google.com/rss/search?q=European+small+caps+stocks&hl=en-US&gl=US&ceid=US:en"],
+      "us_large":       ["https://news.google.com/rss/search?q=S%26P+500&hl=en-US&gl=US&ceid=US:en"]
+    },
+    "max_age_days": 7,
+    "macro_max_age_days": 60
+  },
+
+  "lego": {
+    "_info": "Zestawy LEGO do odsprzedaży (poza IKE). Stan: portfolio.json → lego.sets (zakładka „LEGO” albo import z Lego.xlsx).",
+    "sell_target": "2027-11",
+    "_sell_target_info": "Planowany miesiąc sprzedaży (RRRR-MM). Od niego liczony jest roczny zwrot i termin podatkowy.",
+    "fee_pct": 0.10,
+    "_fee_info": "Prowizja platformy od ceny sprzedaży. Allegro w kategorii klocków orientacyjnie ok. 10% – sprawdź aktualny cennik. OLX/Vinted: 0 dla sprzedającego.",
+    "packaging_pln": 3.0,
+    "_packaging_info": "Koszt kartonu/folii na sztukę. Wysyłkę zwykle płaci kupujący."
+  },
+
+  "output": {
+    "reports_dir": "reports",
+    "cache_dir": "data/cache",
+    "cache_minutes": 30
+  }
+}
